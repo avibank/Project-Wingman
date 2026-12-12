@@ -1,5 +1,5 @@
 {
- "note": "THE CONTENT DOCUMENT — the course. This is the slot the course goes in: one document, loaded through src/lib/contentLoader.js and checked by src/lib/contentSchema.js, so adding the course is a data change here rather than a code change anywhere. The general-knowledge set that used to sit here came out for the beta (`git log -- src/content/test-content.json` is where it lives if it is ever wanted back); from 2026-09-21 it held the owner's own material; on 2026-10-03 all three chapters came out at his word and the replacement batches went in the same day, under chapter ids that had never existed. The `content.test` switch in src/lib/flags.js is on for everyone so every visitor loads it. Module NAMES are here and in src/data.js, and the two must agree: data.js is what the Flight Deck draws before this document arrives. Module CODES never change — progress and saves are keyed to them — so a new module takes the next free code rather than the one the course numbers it: M5 is the course's \"Module 4\" (Electronic Fundamentals, 2026-12-12), because M4 has been the course's Module 10 since 2026-09-21.",
+ "note": "THE CONTENT DOCUMENT — the course. This is the slot the course goes in: one document, loaded through src/lib/contentLoader.js and checked by src/lib/contentSchema.js, so adding the course is a data change here rather than a code change anywhere. The general-knowledge set that used to sit here came out for the beta (`git log -- src/content/test-content.json` is where it lives if it is ever wanted back); from 2026-09-21 it held the owner's own material; on 2026-10-03 all three chapters came out at his word and the replacement batches went in the same day, under chapter ids that had never existed. The `content.test` switch in src/lib/flags.js is on for everyone so every visitor loads it. Module NAMES are here and in src/data.js, and the two must agree: data.js is what the Flight Deck draws before this document arrives. Module CODES never change — progress and saves are keyed to them — so a new module takes the next free code rather than the one the course numbers it: M5 is named \"Module 4b\" (Electronic Fundamentals, 2026-12-12), because M4 has been the course's Module 10 since 2026-09-21.",
  "contentModel": "modules[] -> chapters[] -> lessons[] and one quiz per chapter. A chapter may also carry cards[] — its study-card set, same shape as a quiz question; without it the card set is the quiz's questions. A module may carry downloads[] — {id, title, file, pages}, a file under public/ offered as a plain download, never opened in the reader. notes, threads, replies, people and presence are the lesson surface's own rows. See contentSchema.js for the exact shape and the validator that enforces it.",
  "modules": [
   {
@@ -41314,7 +41314,7 @@
   },
   {
    "id": "M5",
-   "name": "Module 4",
+   "name": "Module 4b",
    "chapters": [
     {
      "id": "M5.V1",

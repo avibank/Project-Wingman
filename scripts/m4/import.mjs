@@ -14,7 +14,7 @@
    module CODE `M4` has been the course's **Module 10** since 2026-09-21, and
    codes never change because every progress row, quiz score, save and hour
    meter is keyed to them. So the new module takes the next free code, `M5`,
-   and is NAMED "Module 4". Checked rather than assumed: `M5` appears nowhere
+   and is NAMED "Module 4b". Checked rather than assumed: `M5` appears nowhere
    in the history of src/data.js or src/content/test-content.json, so no device
    can be holding remembered state for any id beneath it. Purely additive — no
    reset, and STORAGE_EPOCH is untouched.
@@ -59,7 +59,7 @@ const die = (m) => { console.error(`REFUSED: ${m}`); process.exit(1); };
 /* THE APP SLOT, AND THE COURSE NUMBER. Two different things, written out here
    so neither can be mistaken for the other further down. */
 const SLOT = "M5";                 // the app's module code — never changes
-const SHOWN = "Module 4";          // what a student reads, house form
+const SHOWN = "Module 4b";         // what a student reads, house form (owner, 2026-12-12)
 const COURSE_CODE = "M4";          // what the source JSON calls this module
 
 /* ---- the files are FOUND, never composed ------------------------------- */
@@ -279,8 +279,22 @@ mod.batches = chapters.length;      // three, and three is all of them
 writeFileSync(CONTENT, `${JSON.stringify(doc, null, 1)}\n`);
 
 /* ---- and into data.js, which is what the Flight Deck draws first -------- */
+/* `SHOWN` IS THE ONLY PLACE THE NAME IS WRITTEN, AND IT HAS TO REACH BOTH
+   FILES. This block used to SKIP data.js entirely once `code: "M5"` was there
+   — right for a re-run that changes nothing, and wrong the moment the name
+   changes: the content document would say one thing and data.js another, and
+   data.js is what the Flight Deck draws BEFORE the document arrives. That is
+   the module being renamed in front of the student a frame after they got
+   there, which is the failure CLAUDE.md names by hand. So an existing row has
+   its name rewritten in place, and only its name: `status` and `order` are
+   the file's to keep. Found when the owner renamed this module hours after it
+   went in. */
 const src = readFileSync(DATA, "utf8");
-if (!src.includes(`code: "${SLOT}"`)) {
+const row = new RegExp(`^(\\s*\\{ code: "${SLOT}", name: )"[^"]*"(.*)$`, "m");
+if (row.test(src)) {
+  const next = src.replace(row, `$1"${SHOWN}"$2`);
+  if (next !== src) writeFileSync(DATA, next);
+} else {
   const line = `  { code: "${SLOT}", name: "${SHOWN}", status: "active", order: ${doc.modules.length} },\n`;
   const at = src.indexOf("\n];", src.indexOf("const MODULES = ["));
   if (at < 0) die("cannot find the end of the MODULES array in src/data.js");

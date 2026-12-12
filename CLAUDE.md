@@ -62,7 +62,7 @@ reads it; nothing is classified by x or by height for the CONTENT, so the
 | 2 | M5.V2 | 101–200 | 40 | 168 | 5pp |
 | 3 | M5.V3 | 201–299 | 40 | 138 | 5pp |
 
-**THE CODE IS `M5` AND THE NAME IS "Module 4", AND THEY DO NOT LINE UP ON
+**THE CODE IS `M5` AND THE NAME IS "Module 4b", AND THEY DO NOT LINE UP ON
 PURPOSE.** The app's code `M4` has been the course's **Module 10** since
 2026-09-21. Reusing it for Module 4 was the obvious move and would have
 re-pointed Module 10's progress, scores, saves and hour-meter rows at a
@@ -180,6 +180,22 @@ has to stay the one the app opens on.
   names the gap. `batches: 3` is set explicitly rather than left to the
   fallback, because three is all there are and the strip should not offer a
   "Next to land".
+- **IT WAS NAMED "Module 4" FOR A FEW HOURS, AND THE RENAME FOUND A REAL HOLE
+  IN THE IMPORTER** (owner, 2026-12-12: "change module 4 to module 4b"). The
+  lowercase suffix is the house form — 13d and 13e are spelled the same way.
+  Nothing but the NAME moved: the code is still `M5`, so every id, score, save
+  and route is untouched, and no student had seen the first spelling because no
+  deploy had landed. **The hole: the importer SKIPPED `src/data.js` entirely
+  once `code: "M5"` was present there** — correct for a re-run that changes
+  nothing, and wrong the moment the name changes, because the content document
+  would have said "Module 4b" while data.js still said "Module 4". data.js is
+  what the Flight Deck draws BEFORE the document arrives, so that is this
+  file's own "two spellings rename a module in front of the student a frame
+  after they arrived", reached by the one route nobody had walked. An existing
+  row has its name rewritten in place now, and only its name; `SHOWN` is the
+  single place the name is written and it reaches both files. Proved by the
+  diff: re-running under the new name changes **two lines** of the content
+  document — the module's name and the note — and nothing else.
 - **Re-runnable, and that is how it was checked**: a second run reproduces the
   content document and `src/data.js` byte for byte, and all four existing
   modules are byte-identical to what they were before the first.
@@ -704,7 +720,7 @@ change. It repeats the module names, and they must agree with data.js,
 which is what the Flight Deck draws before the document arrives. It is **1.88MB**
 now (1.67 before Module 4) and its built chunk is **1.51MB**, lazy and off first
 paint. **THE NAMES ARE FIVE NOW** — the list in data.js and the list here both
-grew a Module 4 on 2026-12-12; a count written in prose beside a list that can
+grew a Module 4b on 2026-12-12; a count written in prose beside a list that can
 change is the thing this file has already gone stale on twice.
 
 **What went before this**, if any of it is ever wanted back

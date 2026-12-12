@@ -50,9 +50,13 @@
    2026-09-21). M1 is Module 13d, the one the class is on now, M2 is 13e and
    M4 is Module 10. M3 keeps "Module 3" until the owner decides what it is.
 
-   AND M5 IS "MODULE 4" — Electronic Fundamentals, added 2026-12-12 — WHICH IS
+   AND M5 IS "MODULE 4b" — Electronic Fundamentals, added 2026-12-12 — WHICH IS
    THE ONE LINE HERE MOST LIKELY TO BE MISREAD. The code `M5` carries the
-   course's Module 4; the code `M4` carries the course's Module 10. They do
+   course's Module 4; the code `M4` carries the course's Module 10. The NAME
+   went in as "Module 4" and the owner changed it to "Module 4b" the same day,
+   before any deploy, which is why no student ever saw the first spelling; it
+   is set in ONE place, `SHOWN` in scripts/m4/import.mjs, which writes both
+   this file and the content document. They do
    not line up and they never will, because a code is an address and renaming
    one orphans everything keyed to it (see below). Reusing `M4` for Module 4
    was the obvious move and it would have re-pointed Module 10's progress,
@@ -83,7 +87,7 @@ const MODULES = [
   { code: "M2", name: "Module 13e", status: "active", order: 2 },
   { code: "M3", name: "Module 3", status: "active", order: 3 },
   { code: "M4", name: "Module 10", status: "active", order: 4 },
-  { code: "M5", name: "Module 4", status: "active", order: 5 },
+  { code: "M5", name: "Module 4b", status: "active", order: 5 },
 ];
 
 /* Empty, and the shape is kept so that every reader of it keeps working
