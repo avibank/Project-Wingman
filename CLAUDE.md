@@ -570,6 +570,15 @@ with the same correct text.
     fix is to disconnect the resource from `project-wingman` (Vercel → Storage →
     the resource → Connected Projects), which leaves the Supabase project in the
     account and can be undone. It was offered and not taken.
+    - **AND IT RECURRED ON 2026-12-12, exactly as that paragraph said it
+      would.** Module 4's first push failed the same way: `sumuzpzkjsozslwifazp`
+      answers **NXDOMAIN** (a paused Free project drops its DNS record, which is
+      the cheapest tell there is — no login needed), and the commit's two Vercel
+      statuses carry **the same second**, 16:29:58Z, where a build that ran
+      takes 15-40s. The app's own database answered 401 throughout, so nothing
+      was wrong with the project the bundle reads. Three weeks of green deploys
+      sat between the two failures; this will keep happening on that cadence
+      until the resource is disconnected.
   - **A manual Redeploy in Vercel asks for an emailed 6-digit code**, which an
     agent cannot and should not supply; a push to `main` deploys without it.
   - **Until a deploy lands the paper 404s, and publishing waits**:
