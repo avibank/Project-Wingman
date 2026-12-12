@@ -49,6 +49,173 @@ AME students, not pilots. Vocabulary rules changed in the most recent design pas
 
 ## Content
 
+**MODULE 4 — ELECTRONIC FUNDAMENTALS WENT IN ON 2026-12-12, AND IT IS THE
+APP'S `M5`.** Three batches, 120 quiz questions, 479 multiple-choice cards and
+three papers, from a FOURTH document shape: one `m4-wingman.json` carrying the
+whole course with its structure intact, plus six PDFs. `scripts/m4/import.mjs`
+reads it; nothing is classified by x or by height for the CONTENT, so the
+8.5pt family cannot touch it.
+
+| batch | id | pages | quiz | cards | paper |
+|---|---|---|---|---|---|
+| 1 | M5.V1 | 1–100 | 40 | 173 | 5pp |
+| 2 | M5.V2 | 101–200 | 40 | 168 | 5pp |
+| 3 | M5.V3 | 201–299 | 40 | 138 | 5pp |
+
+**THE CODE IS `M5` AND THE NAME IS "Module 4b", AND THEY DO NOT LINE UP ON
+PURPOSE.** The app's code `M4` has been the course's **Module 10** since
+2026-09-21. Reusing it for Module 4 was the obvious move and would have
+re-pointed Module 10's progress, scores, saves and hour-meter rows at a
+different subject — the exact thing this file's "the codes never change" rule
+exists to stop, and the owner's brief said so too ("do not reuse or rename the
+existing Module 10 slot"). So Module 4 took the next free code. **`M5` had
+never existed and that was CHECKED rather than assumed**: every module code in
+the history of `src/data.js` and every id in the history of
+`src/content/test-content.json` was listed out first — M1–M4 and nothing else —
+so no device can hold remembered state beneath it. **Purely additive: no
+reset, and `STORAGE_EPOCH` is untouched.** It is `order: 5`, last, because
+App.jsx takes the first `active` module as the Flight Deck's default and M1
+has to stay the one the app opens on.
+
+- **THE SOURCE'S IDS COLLIDE AND HAD TO BE RE-ISSUED, which is the one thing
+  that would have failed the build.** In the JSON a quiz question and a card
+  SHARE an id — `m4-b1-1` is question 1 *and* card 1 — for all 120. Quiz and
+  cards are ONE id space here (`check:question-ids`), because a saved card is
+  found by id through `content.question()`, so importing them would make 120
+  saves mean two things each. **And in batch 1 they are not even the same
+  question**: 33 of its 40 quiz stems are reworded or reselected against the
+  173-card bank (batches 2 and 3 are the first 40 cards verbatim), so a
+  same-id pair there is two different questions wearing one address.
+  Everything is numbered into `M5.V<n>.Q<k>` and `M5.V<n>.C<kkk>` instead:
+  599 ids, all new, all unique.
+- **THE CARDS ARE MULTIPLE CHOICE, AND THAT IS NOT A REGRESSION FROM 13e.**
+  "Study cards are open-ended from here on" is about the SHAPE an author
+  writes in; this author wrote three options and a key for every one of the
+  479. `isOpenCard` decides per card, so 13d's 2,616 multiple-choice cards and
+  13e's open-ended ones already live side by side and these are the second
+  kind. Nothing about 13e changed.
+- **THE PAPER IS THE QUIZ'S OWN PAPER, WHICH SITS AGAINST THE 2026-09-28 RULE,
+  and it is flagged rather than quietly done.** That rule — "a quiz document
+  is the quiz and nothing else… the practice quiz never reaches the Papers
+  shelf" — was written when a batch also had a Full Set or Full Bank to BE the
+  paper. Module 4 has no such document: the six PDFs are the same forty
+  questions, printable, one copy with the key as a table at the end and one
+  with the correct option in green. So the shelf gets the paper or it gets
+  nothing, the owner's brief asked for the download, and 13d's mock exams
+  already set the precedent of an exam paper being the download. **Verified
+  rather than assumed: all 240 stems on the six papers are the JSON's quizzes
+  word for word, and every key row that parses (103 of 120) agrees with the
+  app's answers.**
+- **THE THREE `_QUIZ_ANSWERS.pdf` COPIES ARE HELD BACK, because there is one
+  paper door per row and they add nothing.** The ported Library draws exactly
+  three tiles — Quiz, Cards, Question bank — and the third opens
+  `downloads.find(d => d.id.startsWith(`${c.id}.`))`, the FIRST match, so a
+  `DL2` would be a file in the document that nothing can open. The decision
+  was not forced by that alone: **the unanswered paper already carries the
+  full key with its explanations** in a table at the end, so the answered copy
+  is a presentation variant of a paper the student already has whole. A second
+  tile or a chooser would put them back and is a UI decision, not a layout
+  fix.
+- **THE HEIGHT TRAP CAME BACK A THIRD TIME, ON THE ONLY GEOMETRY THIS IMPORTER
+  DOES.** The papers are read for two things — the page count a row prints,
+  and the stem cross-check — and the stem column (x 37–44) holds five
+  meanings at five heights: stems 10.1, the running footer 7.5, a `[pNN]`
+  marker that fell onto its own line 7.8, the key's "ANSWERS" heading 10.5 and
+  its "Q Ans Why" header 9. **A window tight enough to separate 7.8 from 7.5
+  does not exist** — this file's own rule is that the tolerance has to be
+  tighter than the gap between two meanings — so height is simply the wrong
+  question here. The column is the discriminator, the footer is excluded by
+  WHAT IT SAYS, and **a stem ends at the document's own `[pNN]` marker rather
+  than "at the next numbered line"**. Both wrong rules were written first and
+  both refused a correct paper: `h > 9.6` dropped the lone marker and broke
+  #19 of batch 2, and "until the next number" made question 40 swallow the
+  ANSWERS heading. Censused across all six files before the fix, which is what
+  turned two guesses into five counted facts.
+- **NO `ref`.** 13d and 13e carry one because their documents declare a
+  syllabus reference per batch; this JSON declares the syllabus once for the
+  module and nothing per batch. Deriving "4.1" from the EASA appendix would be
+  inventing a fact the source does not state, and the row prints it to a
+  student. The three titles are distinct, so nothing needs it to tell the
+  batches apart — unlike 13d's three "Autoflight (ATA 22)".
+- **`timeLimitMinutes: 35` IS DROPPED, AND THE PAPERS PRINT 35 TOO.** The
+  clock is a flat fifty minutes for any quiz up to forty (`quiz.js`), and the
+  argument recorded for that number is that *"the owner's own question papers
+  say so on their first page"*. **These ones say "timed 35 minutes · pass line
+  30/40".** The pass line agrees (30/40 is this app's fixed 75%); the
+  allowance does not, and a per-chapter time limit is not a thing this app
+  has. Worth the owner's word before anything moves: 35 is the figure three of
+  his own papers now carry.
+- **THE EXPLANATIONS ARE MUCH TERSER THAN 13d'S, and that is the author's own
+  shorthand rather than a fault in the import.** Measured: median **31**
+  characters against 13d's **79**, and **31% are under 25 characters** against
+  13d's 0%. The shortest thirteen only restate the answer — `M5.V1.Q4`'s
+  explanation is "n-type." for the answer "n-type conduction". The schema does
+  not require an explanation at all and the ANSWER TEXT is what carries the
+  substance on both surfaces that draw one (the result screen's correction, and
+  the back of a card, which shows the correct option first), so nothing is
+  broken. It is reported because writing fuller ones would be inventing content
+  the author did not write, which is the one thing this file forbids outright.
+- `topic`, `lttTag` and `sourcePage` are dropped — the schema has no field for
+  any of them, and widening it for data no screen draws would change every
+  reader of a question for no picture. The module-level `category`,
+  `syllabus`, `source` and `notes` are dropped for the same reason; they are
+  printed by the importer so they are not lost silently.
+- **THE FLIGHT DECK IS FIVE MODULES NOW, AND AT 1024 THAT CHANGES ITS
+  BEHAVIOUR.** A module count is the one thing about adding a module that is a
+  LAYOUT question, so it was measured rather than reasoned about — four cards
+  against five in the same page, by hiding the fifth, at eight widths. The
+  module list is `.rail`, a flex row with `overflow-x: auto`, and **the cards
+  divide it**: at 1180-1440 the rail is 1056px and a card goes from 253px to
+  **200px**, five of them still fitting with no scroll. At **1024** four cards
+  fit exactly (214px, 900/900) and five hit the card's 180px floor, so the rail
+  **starts scrolling where it used to fit** (956/900). At 820 and below it
+  already scrolled with four. Nothing is clipped or unreachable at any width —
+  every card is pressable once scrolled, which is what a scroller is for — but
+  1024 is a width where this module changed a screen it is not part of, and a
+  sixth module will do the same to 1180.
+- The Lessons tab needed nothing: `hasLessons` is derived from the chapters
+  (`ModuleScreen.jsx`), so a module whose every chapter carries `lessons: []`
+  draws the waiting state by itself.
+- **The ranges tile** — 1–100, 101–200, 201–299 — and the importer says so or
+  names the gap. `batches: 3` is set explicitly rather than left to the
+  fallback, because three is all there are and the strip should not offer a
+  "Next to land".
+- **IT WAS NAMED "Module 4" FOR A FEW HOURS, AND THE RENAME FOUND A REAL HOLE
+  IN THE IMPORTER** (owner, 2026-12-12: "change module 4 to module 4b"). The
+  lowercase suffix is the house form — 13d and 13e are spelled the same way.
+  Nothing but the NAME moved: the code is still `M5`, so every id, score, save
+  and route is untouched, and no student had seen the first spelling because no
+  deploy had landed. **The hole: the importer SKIPPED `src/data.js` entirely
+  once `code: "M5"` was present there** — correct for a re-run that changes
+  nothing, and wrong the moment the name changes, because the content document
+  would have said "Module 4b" while data.js still said "Module 4". data.js is
+  what the Flight Deck draws BEFORE the document arrives, so that is this
+  file's own "two spellings rename a module in front of the student a frame
+  after they arrived", reached by the one route nobody had walked. An existing
+  row has its name rewritten in place now, and only its name; `SHOWN` is the
+  single place the name is written and it reaches both files. Proved by the
+  diff: re-running under the new name changes **two lines** of the content
+  document — the module's name and the note — and nothing else.
+- **Re-runnable, and that is how it was checked**: a second run reproduces the
+  content document and `src/data.js` byte for byte, and all four existing
+  modules are byte-identical to what they were before the first.
+- **TWO CONTRAST PAIRS ON THE PORTED LIBRARY ROW ARE UNDER THE FLOOR, AND
+  NEITHER IS THIS MODULE'S.** Found while measuring Module 4 and then measured
+  on 13d and 13e as well, which is what settles whose they are: the numbers are
+  **identical across all three modules to two decimals**, row by row and livery
+  by livery. The row's **number tile is under the floor in DAY on ALL SIX
+  liveries** — Runway **3.51:1** (the worst pair in the app on this screen),
+  Amber 3.81, Tarmac 3.85, Sky 3.90, Beacon 4.05, Skydrol 4.08, with the lit
+  row a few hundredths higher — and the **meta line reads 4.29:1 on the lit row
+  in NIGHT**. Both are the accent used as WORDS rather than as a mark — the
+  failure this file already records three times, Sky's 3.90 being that exact
+  3.96 pair a shade darker — and the fix is the
+  one it already names (`--active-text` for the words, `--active` stays on the
+  mark). NOT DONE HERE: the brief for this module says not to restyle a shared
+  component, and a contrast change to the row every module draws is a design
+  change, not a layout fix. Stated so it is not lost.
+
+
 **MODULE 13d IS TEN BATCHES, REWORKED** (owner, 2026-10-12: "i will refeed you
 the batches i need them updated and wipe all attempts"). All twenty documents
 came again — a Quiz and a Full Set for each of ten batches — under ids that
@@ -421,6 +588,15 @@ with the same correct text.
     fix is to disconnect the resource from `project-wingman` (Vercel → Storage →
     the resource → Connected Projects), which leaves the Supabase project in the
     account and can be undone. It was offered and not taken.
+    - **AND IT RECURRED ON 2026-12-12, exactly as that paragraph said it
+      would.** Module 4's first push failed the same way: `sumuzpzkjsozslwifazp`
+      answers **NXDOMAIN** (a paused Free project drops its DNS record, which is
+      the cheapest tell there is — no login needed), and the commit's two Vercel
+      statuses carry **the same second**, 16:29:58Z, where a build that ran
+      takes 15-40s. The app's own database answered 401 throughout, so nothing
+      was wrong with the project the bundle reads. Three weeks of green deploys
+      sat between the two failures; this will keep happening on that cadence
+      until the resource is disconnected.
   - **A manual Redeploy in Vercel asks for an emailed 6-digit code**, which an
     agent cannot and should not supply; a push to `main` deploys without it.
   - **Until a deploy lands the paper 404s, and publishing waits**:
@@ -542,9 +718,12 @@ current module because it is the first `active` one), **M2 is Module 13e**,
 `src/content/test-content.json` — the content document, despite its name. It
 is loaded by the `content.test` flag, which is `everyone: true` (label
 "Course content"); the id kept its old name so nothing that reads it had to
-change. It repeats the four module names, and they must agree with data.js,
-which is what the Flight Deck draws before the document arrives. It is 1.89MB
-now (1.86 before the five mock exams) and its built chunk is 1.21MB (294KB gzipped), lazy and off first paint.
+change. It repeats the module names, and they must agree with data.js,
+which is what the Flight Deck draws before the document arrives. It is **1.88MB**
+now (1.67 before Module 4) and its built chunk is **1.51MB**, lazy and off first
+paint. **THE NAMES ARE FIVE NOW** — the list in data.js and the list here both
+grew a Module 4b on 2026-12-12; a count written in prose beside a list that can
+change is the thing this file has already gone stale on twice.
 
 **What went before this**, if any of it is ever wanted back
 (`git log -- src/content/test-content.json`): M1.B1 Theory of Flight · Rotary
